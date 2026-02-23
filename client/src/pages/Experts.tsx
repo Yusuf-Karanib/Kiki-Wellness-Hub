@@ -37,7 +37,7 @@ const EXPERTS = [
 export default function Experts() {
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold tracking-tight mb-2 mt-4">Experts</h1>
+      <h1 className="text-3xl font-bold tracking-tight mb-2 mt-2">Experts</h1>
       <p className="text-muted-foreground font-medium mb-8">Book a session with our verified professionals.</p>
 
       <div className="flex gap-3 overflow-x-auto pb-4 mb-4 -mx-6 px-6 hide-scrollbar">

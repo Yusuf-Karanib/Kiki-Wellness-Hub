@@ -9,7 +9,7 @@ export default function Log() {
 
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold tracking-tight mb-8 mt-4">Body Log</h1>
+      <h1 className="text-3xl font-bold tracking-tight mb-8 mt-2">Body Log</h1>
       
       <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-border/50 mb-8">
         <h2 className="text-xl font-bold mb-6 flex items-center gap-2">

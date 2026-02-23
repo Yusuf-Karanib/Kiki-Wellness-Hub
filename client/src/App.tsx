@@ -9,6 +9,7 @@ import Log from "@/pages/Log";
 import Explore from "@/pages/Explore";
 import Experts from "@/pages/Experts";
 import Store from "@/pages/Store";
+import Profile from "@/pages/Profile";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
         <Route path="/explore" component={Explore} />
         <Route path="/experts" component={Experts} />
         <Route path="/store" component={Store} />
+        <Route path="/profile" component={Profile} />
         <Route component={NotFound} />
       </Switch>
     </MobileLayout>

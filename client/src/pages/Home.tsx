@@ -9,14 +9,12 @@ export default function Home() {
 
   return (
     <div className="p-6 flex flex-col min-h-full">
-      <header className="flex justify-between items-center mb-8 mt-4">
+      <header className="flex justify-between items-center mb-8 mt-2">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">Good Morning,</h1>
           <p className="text-muted-foreground font-medium">Alex</p>
         </div>
-        <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary font-bold text-lg shadow-sm border border-border/50">
-          A
-        </div>
+        {/* Avatar removed from here since we have a global header profile icon now */}
       </header>
 
       <section className="flex-1 flex flex-col items-center justify-center py-8">
@@ -57,12 +55,12 @@ export default function Home() {
         </div>
 
         <div className="mt-12 flex gap-4 w-full">
-          <div className="flex-1 bg-white rounded-3xl p-5 shadow-sm border border-border/50 text-center relative overflow-hidden group">
+          <div className="flex-1 bg-white rounded-3xl p-5 shadow-sm border border-border/50 text-center relative overflow-hidden group cursor-pointer" data-testid="card-protein">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">Protein</p>
             <p className="text-2xl font-bold">45<span className="text-lg text-muted-foreground">g</span></p>
           </div>
-          <div className="flex-1 bg-white rounded-3xl p-5 shadow-sm border border-border/50 text-center relative overflow-hidden group">
+          <div className="flex-1 bg-white rounded-3xl p-5 shadow-sm border border-border/50 text-center relative overflow-hidden group cursor-pointer" data-testid="card-carbs">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">Carbs</p>
             <p className="text-2xl font-bold">120<span className="text-lg text-muted-foreground">g</span></p>

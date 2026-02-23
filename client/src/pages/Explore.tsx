@@ -4,7 +4,7 @@ import exerciseImg from "@/assets/images/exercise1.jpg";
 export default function Explore() {
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold tracking-tight mb-8 mt-4">Explore</h1>
+      <h1 className="text-3xl font-bold tracking-tight mb-8 mt-2">Explore</h1>
       
       <div className="mb-10">
         <div className="flex justify-between items-end mb-4 px-1">

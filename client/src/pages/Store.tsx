@@ -23,7 +23,7 @@ const PRODUCTS = [
 export default function Store() {
   return (
     <div className="p-6">
-      <div className="flex justify-between items-center mb-8 mt-4">
+      <div className="flex justify-between items-center mb-8 mt-2">
         <h1 className="text-3xl font-bold tracking-tight">Store</h1>
         <Button variant="outline" size="icon" className="rounded-full bg-white relative w-12 h-12 border-border/60 shadow-sm" data-testid="button-cart">
           <ShoppingCart size={22} className="text-foreground" />
