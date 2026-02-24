@@ -1,103 +1,125 @@
-import { Flame, Clock, TrendingDown } from "lucide-react";
-
-const CALENDAR_DAYS = [
-  { day: "Mon", date: "12", active: false },
-  { day: "Tue", date: "13", active: false },
-  { day: "Wed", date: "14", active: true },
-  { day: "Thu", date: "15", active: false },
-  { day: "Fri", date: "16", active: false },
-];
+import { TrendingUp, Award, Calendar, ChevronRight, Flame } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Log() {
   return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold tracking-tight mb-6 mt-2">History</h1>
-      
-      {/* Calendar Strip */}
-      <div className="flex justify-between items-center gap-2 mb-8">
-        {CALENDAR_DAYS.map((d) => (
-          <div 
-            key={d.date} 
-            data-testid={`calendar-day-${d.date}`}
-            className={`flex flex-col items-center justify-center w-14 h-20 rounded-full cursor-pointer transition-all ${
-              d.active 
-                ? "bg-[#6FCF97] text-white shadow-lg shadow-[#6FCF97]/30 scale-105" 
-                : "bg-white text-muted-foreground border border-border/50 hover:bg-neutral-50"
-            }`}
-          >
-            <span className="text-[10px] font-bold uppercase mb-1">{d.day}</span>
-            <span className={`text-lg font-bold ${d.active ? "text-white" : "text-foreground"}`}>{d.date}</span>
-            {d.active && <div className="w-1 h-1 rounded-full bg-white mt-1 opacity-80" />}
-          </div>
-        ))}
-      </div>
+    <div className="p-6 pb-24">
+      <h1 className="text-3xl font-bold tracking-tight mb-8 mt-2">Master Summary</h1>
 
-      {/* Daily Summary */}
-      <h2 className="text-xl font-bold mb-4 px-1">Daily Summary</h2>
-      <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-border/50 mb-8" data-testid="card-daily-summary">
-        <div className="grid grid-cols-2 gap-y-6 gap-x-4">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 shrink-0">
-              <Flame size={18} />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-muted-foreground uppercase mb-0.5">Calories</p>
-              <p className="font-bold text-lg leading-none">2,140</p>
-              <p className="text-[10px] font-bold text-muted-foreground mt-1">kcal burned</p>
-            </div>
-          </div>
-          
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-500 shrink-0">
-              <Clock size={18} />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-muted-foreground uppercase mb-0.5">Exercise</p>
-              <p className="font-bold text-lg leading-none">45</p>
-              <p className="text-[10px] font-bold text-muted-foreground mt-1">minutes total</p>
-            </div>
-          </div>
-          
-          <div className="flex items-start gap-3 col-span-2 mt-2 pt-4 border-t border-border/50">
-            <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-500 shrink-0">
-              <TrendingDown size={18} />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-muted-foreground uppercase mb-0.5">Weight Change</p>
-              <p className="font-bold text-lg leading-none text-emerald-600">-0.5 kg</p>
-              <p className="text-[10px] font-bold text-muted-foreground mt-1">Compared to last week</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Body Changes */}
-      <div className="flex justify-between items-end mb-4 px-1">
-        <h2 className="text-xl font-bold">Body Changes</h2>
-        <span className="text-sm font-bold text-[#6FCF97] hover:underline cursor-pointer">View chart</span>
-      </div>
-      
-      <div className="bg-white rounded-[2rem] p-5 shadow-sm border border-border/50 space-y-4" data-testid="card-body-changes">
-        <div className="flex justify-between items-center bg-neutral-50/50 p-4 rounded-2xl border border-neutral-100/50">
+      {/* Weight Trend Chart Mockup */}
+      <section className="mb-8">
+        <div className="flex justify-between items-end mb-4 px-1">
           <div>
-            <p className="text-sm font-bold text-muted-foreground">Current Weight</p>
-            <p className="text-2xl font-bold text-foreground">70.2 <span className="text-sm text-muted-foreground">kg</span></p>
+            <h2 className="text-xl font-bold">Weight Trend</h2>
+            <p className="text-sm font-medium text-muted-foreground">Past 30 days</p>
           </div>
           <div className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1">
-            <TrendingDown size={14} /> 1.2%
+            <TrendingUp size={14} className="rotate-180" /> -2.4 kg
           </div>
         </div>
         
-        <div className="flex justify-between items-center bg-neutral-50/50 p-4 rounded-2xl border border-neutral-100/50">
-          <div>
-            <p className="text-sm font-bold text-muted-foreground">Body Fat</p>
-            <p className="text-2xl font-bold text-foreground">18.5 <span className="text-sm text-muted-foreground">%</span></p>
-          </div>
-          <div className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1">
-            <TrendingDown size={14} /> 0.5%
+        <div className="bg-white rounded-[2rem] p-5 shadow-sm border border-border/50 h-56 relative flex items-end pb-8 pt-10 px-4">
+          {/* Mock Line Chart */}
+          <svg className="absolute inset-0 w-full h-full p-4" preserveAspectRatio="none" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="gradient" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="#6FCF97" stopOpacity="0.2" />
+                <stop offset="100%" stopColor="#6FCF97" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path 
+              d="M0,80 L20,75 L40,65 L60,70 L80,50 L100,40 L100,100 L0,100 Z" 
+              fill="url(#gradient)" 
+            />
+            <path 
+              d="M0,80 L20,75 L40,65 L60,70 L80,50 L100,40" 
+              fill="none" 
+              stroke="#6FCF97" 
+              strokeWidth="3" 
+              strokeLinecap="round" 
+              strokeLinejoin="round" 
+            />
+            {/* Data Points */}
+            <circle cx="20" cy="75" r="3" fill="#fff" stroke="#6FCF97" strokeWidth="2" />
+            <circle cx="40" cy="65" r="3" fill="#fff" stroke="#6FCF97" strokeWidth="2" />
+            <circle cx="60" cy="70" r="3" fill="#fff" stroke="#6FCF97" strokeWidth="2" />
+            <circle cx="80" cy="50" r="3" fill="#fff" stroke="#6FCF97" strokeWidth="2" />
+            <circle cx="100" cy="40" r="3" fill="#fff" stroke="#6FCF97" strokeWidth="2" />
+          </svg>
+          
+          {/* X Axis labels */}
+          <div className="absolute bottom-2 left-4 right-4 flex justify-between text-[10px] font-bold text-muted-foreground">
+            <span>Week 1</span>
+            <span>Week 2</span>
+            <span>Week 3</span>
+            <span>Now</span>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Calorie Bar Chart Mockup */}
+      <section className="mb-8">
+        <div className="flex justify-between items-end mb-4 px-1">
+          <div>
+            <h2 className="text-xl font-bold">Weekly Calories</h2>
+            <p className="text-sm font-medium text-muted-foreground">Avg. 1,840 kcal/day</p>
+          </div>
+        </div>
+        
+        <div className="bg-white rounded-[2rem] p-5 shadow-sm border border-border/50 h-56 flex items-end justify-between gap-2 pt-10">
+          {[60, 80, 40, 90, 70, 50, 85].map((height, i) => (
+            <div key={i} className="flex flex-col items-center flex-1 gap-2 group">
+              <div className="w-full bg-neutral-100 rounded-t-xl rounded-b-sm relative flex items-end justify-center h-32 group-hover:bg-neutral-200 transition-colors">
+                <div 
+                  className={`w-full rounded-t-xl rounded-b-sm transition-all duration-500 ${i === 4 ? 'bg-[#6FCF97]' : 'bg-[#6FCF97]/40'}`} 
+                  style={{ height: `${height}%` }}
+                />
+              </div>
+              <span className="text-[10px] font-bold text-muted-foreground">
+                {['M','T','W','T','F','S','S'][i]}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Historical Milestones */}
+      <section>
+        <h2 className="text-xl font-bold mb-4 px-1">Historical Milestones</h2>
+        <div className="space-y-4">
+          <div className="bg-gradient-to-r from-[#6FCF97]/20 to-transparent rounded-[2rem] p-5 border border-[#6FCF97]/20 flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#6FCF97] shrink-0 shadow-sm">
+              <Award size={24} />
+            </div>
+            <div>
+              <h3 className="font-bold text-foreground mb-1">Consistency King!</h3>
+              <p className="text-sm font-medium text-muted-foreground">You logged your meals 7 days in a row this week.</p>
+            </div>
+          </div>
+          
+          <div className="bg-white rounded-[2rem] p-5 shadow-sm border border-border/50 flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 shrink-0">
+              <Flame size={24} />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-bold text-foreground mb-1">High Burn Week</h3>
+              <p className="text-sm font-medium text-muted-foreground">Last week you burned 2000 kcal more than average.</p>
+            </div>
+            <ChevronRight className="text-muted-foreground shrink-0 mt-3" size={20} />
+          </div>
+
+          <div className="bg-white rounded-[2rem] p-5 shadow-sm border border-border/50 flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-500 shrink-0">
+              <Calendar size={24} />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-bold text-foreground mb-1">1 Month Anniversary</h3>
+              <p className="text-sm font-medium text-muted-foreground">You joined KIKI exactly one month ago today.</p>
+            </div>
+            <ChevronRight className="text-muted-foreground shrink-0 mt-3" size={20} />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
