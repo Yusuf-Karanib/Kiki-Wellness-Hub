@@ -1,33 +1,7 @@
 import { useState } from "react";
-import { Search, Info, X } from "lucide-react";
+import { Link } from "wouter";
+import { Search, X, Apple, Dumbbell, BookOpen, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const DIET_LIBRARY = [
-  {
-    id: "keto",
-    title: "Keto",
-    desc: "High fat, extremely low carb diet designed to put the body into ketosis.",
-    color: "bg-blue-100 text-blue-800 border-blue-200"
-  },
-  {
-    id: "vegan",
-    title: "Vegan",
-    desc: "Excludes all animal products including meat, dairy, eggs, and honey.",
-    color: "bg-emerald-100 text-emerald-800 border-emerald-200"
-  },
-  {
-    id: "paleo",
-    title: "Paleo",
-    desc: "Focuses on foods presumed to have been available to paleolithic humans.",
-    color: "bg-orange-100 text-orange-800 border-orange-200"
-  },
-  {
-    id: "med",
-    title: "Mediterranean",
-    desc: "Rich in olive oil, fish, vegetables, and whole grains.",
-    color: "bg-cyan-100 text-cyan-800 border-cyan-200"
-  }
-];
 
 const FOOD_DATABASE: Record<string, any> = {
   apple: { name: "Apple", serving: "1 medium (182g)", kcal: 95, p: "0.5g", c: "25g", f: "0.3g", fiber: "4.4g" },
@@ -37,7 +11,6 @@ const FOOD_DATABASE: Record<string, any> = {
 export default function Explore() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFood, setSelectedFood] = useState<any | null>(null);
-  const [selectedDiet, setSelectedDiet] = useState<string | null>(null);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,7 +24,7 @@ export default function Explore() {
 
   return (
     <div className="p-6 pb-24">
-      <h1 className="text-3xl font-bold tracking-tight mb-6 mt-2">Diet & Food</h1>
+      <h1 className="text-3xl font-bold tracking-tight mb-6 mt-2">Explore</h1>
       
       {/* Search Bar */}
       <form onSubmit={handleSearch} className="mb-8 relative">
@@ -59,7 +32,7 @@ export default function Explore() {
           <Search className="absolute left-4 text-muted-foreground" size={20} />
           <input 
             type="text" 
-            placeholder="Search food (e.g., Apple, Chicken)..." 
+            placeholder="Search food macros (e.g., Apple, Chicken)..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-white border border-border/50 rounded-[1.5rem] py-4 pl-12 pr-4 text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6FCF97] transition-all"
@@ -128,32 +101,52 @@ export default function Explore() {
         </div>
       )}
 
-      {/* Diet Library */}
-      <div>
-        <div className="flex justify-between items-end mb-4 px-1">
-          <h2 className="text-xl font-bold">Diet Library</h2>
-        </div>
-        
-        <div className="grid grid-cols-2 gap-4">
-          {DIET_LIBRARY.map((diet) => (
-            <div 
-              key={diet.id}
-              onClick={() => setSelectedDiet(selectedDiet === diet.id ? null : diet.id)}
-              className={`rounded-[1.5rem] p-4 cursor-pointer transition-all border ${diet.color} ${
-                selectedDiet === diet.id ? "ring-2 ring-offset-2 ring-current shadow-md" : "hover:scale-[1.02]"
-              }`}
-              data-testid={`card-diet-${diet.id}`}
-            >
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="font-bold text-lg">{diet.title}</h3>
-                <Info size={16} className="opacity-50" />
+      {/* Category Hub */}
+      <div className="space-y-4">
+        <Link href="/explore/recipes" data-testid="link-category-recipes">
+          <div className="bg-gradient-to-br from-orange-100 to-orange-50 rounded-[2rem] p-6 shadow-sm border border-orange-200/50 flex items-center justify-between group cursor-pointer hover:shadow-md transition-all">
+            <div className="flex items-center gap-5">
+              <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center text-orange-500 shadow-sm group-hover:scale-110 transition-transform">
+                <Apple size={28} />
               </div>
-              <p className={`text-xs font-medium leading-relaxed ${selectedDiet === diet.id ? "line-clamp-none" : "line-clamp-2"}`}>
-                {diet.desc}
-              </p>
+              <div>
+                <h2 className="text-xl font-bold text-foreground mb-1">Nutrition & Recipes</h2>
+                <p className="text-sm font-medium text-orange-700">Healthy meals & meal prep</p>
+              </div>
             </div>
-          ))}
-        </div>
+            <ChevronRight className="text-orange-400" size={24} />
+          </div>
+        </Link>
+
+        <Link href="/explore/exercises" data-testid="link-category-exercises">
+          <div className="bg-gradient-to-br from-blue-100 to-blue-50 rounded-[2rem] p-6 shadow-sm border border-blue-200/50 flex items-center justify-between group cursor-pointer hover:shadow-md transition-all">
+            <div className="flex items-center gap-5">
+              <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center text-blue-500 shadow-sm group-hover:scale-110 transition-transform">
+                <Dumbbell size={28} />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-foreground mb-1">Workouts & Exercises</h2>
+                <p className="text-sm font-medium text-blue-700">Targeted routines & guides</p>
+              </div>
+            </div>
+            <ChevronRight className="text-blue-400" size={24} />
+          </div>
+        </Link>
+
+        <Link href="/explore/diets" data-testid="link-category-diets">
+          <div className="bg-gradient-to-br from-emerald-100 to-emerald-50 rounded-[2rem] p-6 shadow-sm border border-emerald-200/50 flex items-center justify-between group cursor-pointer hover:shadow-md transition-all">
+            <div className="flex items-center gap-5">
+              <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center text-emerald-500 shadow-sm group-hover:scale-110 transition-transform">
+                <BookOpen size={28} />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-foreground mb-1">Dietary Programs</h2>
+                <p className="text-sm font-medium text-emerald-700">Keto, Vegan, Paleo & more</p>
+              </div>
+            </div>
+            <ChevronRight className="text-emerald-400" size={24} />
+          </div>
+        </Link>
       </div>
     </div>
   );

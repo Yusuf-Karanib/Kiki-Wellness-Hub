@@ -46,7 +46,7 @@ export default function MobileLayout({ children }: { children: React.ReactNode }
           <nav className="absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-xl border-t border-border/50 h-[85px] px-4 pb-2 flex items-center justify-between z-50 rounded-b-[2rem] animate-in slide-in-from-bottom-full duration-300">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
-              const isActive = location === item.href;
+              const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
               return (
                 <Link 
                   key={item.href} 
