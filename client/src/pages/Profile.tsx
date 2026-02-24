@@ -1,4 +1,6 @@
-import { Link, useLocation } from "wouter";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useLocation } from "wouter";
 import { ChevronLeft, Moon, Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -6,6 +8,8 @@ import avatarImg from "@/assets/images/avatar.jpg";
 
 export default function Profile() {
   const [, setLocation] = useLocation();
+  const qc = useQueryClient();
+  const { data: user } = useQuery<any>({ queryKey: ["/api/user"] });
 
   return (
     <div className="flex flex-col min-h-full pb-6">
@@ -26,8 +30,8 @@ export default function Profile() {
         <div className="w-28 h-28 rounded-full overflow-hidden border-[4px] border-white shadow-md mb-4 relative">
            <img src={avatarImg} alt="User Avatar" className="w-full h-full object-cover" />
         </div>
-        <h2 className="text-xl font-bold">Alex Johnson</h2>
-        <p className="text-muted-foreground font-medium mb-6">alex.johnson@example.com</p>
+        <h2 className="text-xl font-bold" data-testid="text-user-name">{user?.name || "Alex Johnson"}</h2>
+        <p className="text-muted-foreground font-medium mb-6" data-testid="text-user-email">{user?.email || "alex.johnson@example.com"}</p>
         <Button className="w-full max-w-[200px] rounded-full font-bold shadow-sm" data-testid="button-edit-profile">
           Edit Profile
         </Button>
